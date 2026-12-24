@@ -1,21 +1,23 @@
 const express = require("express");
 const app = express();
 const port = 3000;
+let siguienteId = 1;
+let laptops = [];
 
+app.use('/laptops',(req, res, next)=>{ 
+    console.log("Ingresa a funcion Midelware para validar tokens y permisos"); 
+    next(); 
+}); 
 
+app.use(express.json()); 
 
-app.get("/laptops", (request, response) => {
-
-    const laptops = [
-        { id: 1, marca: "Lenovo", procesador: "Intel Core i5", memoria: "16 GB", disco: "512 GB" },
-        { id: 2, marca: "HP", procesador: "AMD Ryzen 5", memoria: "8 GB", disco: "256 GB" },
-        { id: 3, marca: "Dell", procesador: "Intel Core i7", memoria: "16 GB", disco: "1 TB" },
-        { id: 4, marca: "Asus", procesador: "AMD Ryzen 7", memoria: "16 GB", disco: "512 GB" },
-        { id: 5, marca: "Acer", procesador: "Intel Core i3", memoria: "8 GB", disco: "256 GB" },
-    ]
-
-    response.send(laptops);
+app.post("/laptops", (req, res)=>{
+    console.log("Ingresa a creacion de objeto laptop");
+    req.body.id = siguienteId++;
+    laptops.push(req.body);
+    res.send(req.body);
 });
+
 
 app.get("/laptops", (req, res)=>{
     console.log("Impresion de Todos los datos de laptops");
