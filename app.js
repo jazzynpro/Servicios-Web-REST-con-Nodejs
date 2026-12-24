@@ -25,6 +25,19 @@ app.get("/laptops", (req, res)=>{
     res.send(laptops);
 });
 
+app.get("/laptops/:id", (req, res)=>{
+    console.log("Impresion de datos de laptop por id");
+    const id = req.params.id;
+    const laptopEncontrada = laptops.find(laptop => laptop.id == id);
+    if(laptopEncontrada){
+        console.log("Laptop encontrada; ", laptopEncontrada);
+        res.send(laptopEncontrada);
+    }else{
+        console.log("Laptop no encontrada");
+        res.status(404).send({error: "Laptop no encontrada"});
+    }
+});
+
 
 
 
