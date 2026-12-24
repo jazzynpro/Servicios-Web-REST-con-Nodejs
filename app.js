@@ -53,7 +53,18 @@ app.put("/laptops/:id", (req, res) => {
     }
 });
 
-
+app.delete("/laptops/:id", (req, res) => {
+    console.log("Eliminacion de datos de laptop por id");
+    const id = req.params.id;
+    const laptopEncontrada = laptops.find(laptop => laptop.id == id);
+    if(laptopEncontrada){
+        laptops = laptops.filter(laptop => laptop.id != id);
+        res.send({ message: "Laptop eliminada correctamente" });
+    }else{
+        res.status(404).send({ error: "Laptop no encontrada" });
+    }
+}
+);
 
 
 
